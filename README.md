@@ -6,9 +6,10 @@ A C# API over the native Encore Android and iOS SDKs, and over the Encore web SD
 
 - Unity 2022.3 or newer, for Android and iOS builds. In the Editor and on other targets, every placement reports not presented.
 - [External Dependency Manager for Unity](https://openupm.com/packages/com.google.external-dependency-manager/). It reads `Editor/EncoreDependencies.xml`, which pins the native SDKs. Without it, the native SDKs are not added to the build.
-- Android: minimum API level 24 and target API level 35.
-- iOS: deployment target 15.0.
-- WebGL: tested on Unity 6.3 in desktop Chrome, iOS Safari and Android Chrome, and in a cross-origin iframe on iOS Safari. On a phone in landscape the offer sheet opens as a column in the middle of the screen. The package bundles `@encorekit/web-sdk` 2.6.0 (`Runtime/Plugins/WebGL/encore-web-sdk.jspre`), so no template change is needed. Unity 2022.3 does not support mobile browsers.
+- Android: minimum API level 23 and target API level 35.
+- iOS: deployment target 14.0.
+- Offers need Android API 24 or iOS 17. Below that, every placement reports `NotPresentedReason.UnsupportedOS`.
+- WebGL: tested on Unity 6.3 in desktop Chrome, iOS Safari and Android Chrome, and in a cross-origin iframe on iOS Safari. On a phone in landscape the offer sheet opens as a column in the middle of the screen. The package bundles `@encorekit/web-sdk` 2.8.0 (`Runtime/Plugins/WebGL/encore-web-sdk.jspre`), so no template change is needed. Unity 2022.3 does not support mobile browsers.
 
 ## Install
 
@@ -95,7 +96,7 @@ a negative length and drops insets with a negative or non-finite side. A font na
 (for `CountdownFontFamily`, the `FontFamily`); an image name keeps the look's own background or icon. On Android a
 `drawable-night` image follows a live light or dark switch, and a forced `ColorScheme` of `Light` or `Dark` picks the
 matching image; with `System` or unset, it follows the device. On iOS an asset catalog image follows the trait. A placement's
-appearance ignores these fields, as the native sheet does. WebGL ignores them: web SDK 2.6.0 takes none of them.
+appearance ignores these fields, as the native sheet does. WebGL ignores them: the web SDK takes none of them.
 
 ### Sheet component styles
 
@@ -133,8 +134,8 @@ time, before or after `Configure`. While it is off the native SDK sends nothing 
 and background events, no error reports, no background network), `Show` answers `NotPresentedReason.Disabled` with no
 UI, and triggers show nothing. A sheet already open finishes. Nothing dropped while off is sent later, and turning it
 back on resumes the SDK's own work. It is not saved: every launch starts on, so set it from the game's own setting at
-launch. On WebGL it needs a bundled `@encorekit/web-sdk` 2.7.0 or later; an older bundle has no switch, so `false`
-before `Configure` leaves Encore unconfigured rather than start an SDK it cannot turn off. Turning it back on does not
+launch. On WebGL it works from a bundled `@encorekit/web-sdk` 2.7.0 (this package bundles 2.8.0); an older bundle has no
+switch, so `false` before `Configure` leaves Encore unconfigured rather than start an SDK it cannot turn off. Turning it back on does not
 configure it: call `Configure` again after setting `true`. The same holds on Android with a native SDK older than
 2.7.0 (the iOS bridge does not build against one).
 

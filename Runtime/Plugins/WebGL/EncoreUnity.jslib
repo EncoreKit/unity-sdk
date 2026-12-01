@@ -208,7 +208,7 @@ var EncoreUnityLib = {
 
     // The keys are the web SDK's own. Strings pass through as the native bridges pass them; {} means none. Only a
     // placement passes withSheet: a trigger's own appearance takes no sheet, as natively. The sheet fonts pass as CSS font
-    // families; the trigger look fields (fontFamily to iconImage) stay native, because web SDK 2.6.0 has none of them.
+    // families; the trigger look fields (fontFamily to iconImage) stay native, because the web SDK has none of them.
     appearance: function (a, withSheet) {
       if (!a || typeof a !== 'object') return undefined;
       var out = {};

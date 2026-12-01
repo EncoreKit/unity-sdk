@@ -312,12 +312,12 @@ namespace EncoreKit
         NoForegroundActivity,
         // Android only.
         IapFirstDeclined,
-        // iOS only.
+        // The OS is too old for the offer sheet: Android below API 24, iOS below 17.
         UnsupportedOS,
         // A value this version of the package does not know.
         Unknown,
-        // The game turned the SDK off with Encore.IsEnabled = false: nothing was requested or shown. Android
-        // and iOS; WebGL once the bundled web SDK has isEnabled (2.7.0); never in the Editor.
+        // The game turned the SDK off with Encore.IsEnabled = false: nothing was requested or shown. Android,
+        // iOS and WebGL (the bundled web SDK has isEnabled from 2.7.0); never in the Editor.
         // After Unknown so every released value keeps its number; add new reasons at the end.
         Disabled,
     }

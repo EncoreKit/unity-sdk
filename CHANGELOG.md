@@ -4,6 +4,30 @@ All notable changes to `com.encorekit.unity`. `make release` turns the Unrelease
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-01
+
+### Changed
+
+- The floors drop to Android API 23 (was 24) and iOS 14.0 (was 15.0), so a game at those floors can add the package.
+  Offers still need API 24 or iOS 17: below that, every placement reports `NotPresentedReason.UnsupportedOS`.
+- Android now reports `NotPresentedReason.UnsupportedOS` too (the native wire value is `unsupported_os`); before, it
+  came from iOS only.
+- Native pins: `com.encorekit:encore` 2.9.0 (was 2.8.0) and the `EncoreKit` 2.9.0 pod (was 2.8.1), from
+  `EncoreKit/cocoapods-specs`.
+
+## [2.8.2] - 2026-11-24
+
+### Changed
+
+- WebGL bundles `@encorekit/web-sdk` 2.8.0 (was 2.6.0). Native pins unchanged: `com.encorekit:encore` 2.8.0 and the
+  `EncoreKit` 2.8.1 pod.
+- On WebGL, `IsEnabled` now turns the SDK off and on, as on Android and iOS. With web SDK 2.6.0 it had no switch, so
+  `false` failed closed (see 2.8.0).
+- From web SDK 2.7.0 and 2.8.0, on WebGL: the server can draw a `GiftsButton` or `ClaimReminder` look as a popup, a
+  half sheet or a full-screen cover, as on Android and iOS since 2.8.0; and a failure inside the web SDK is contained
+  instead of reaching the page. The trigger look fields on `AppearanceConfig` and a claim's later prize change still do
+  not reach WebGL: the web SDK has neither.
+
 ## [2.8.1] - 2026-11-24
 
 ### Changed

@@ -547,7 +547,7 @@ namespace EncoreKit.Internal
             "error" => NotPresentedReason.Error,
             "no_foreground" => NotPresentedReason.NoForegroundActivity,
             "iap_first_declined" => NotPresentedReason.IapFirstDeclined,
-            "unsupported_ios" => NotPresentedReason.UnsupportedOS,
+            "unsupported_ios" or "unsupported_os" => NotPresentedReason.UnsupportedOS,
             "disabled" => NotPresentedReason.Disabled,
             _ => NotPresentedReason.Unknown,
         };

@@ -42,7 +42,7 @@ namespace EncoreKit.Internal
 
         public void ClaimDismiss(long id) => EncoreUnity_ClaimDismiss((int)id);
 
-        // Web SDK 2.6.0 takes the prize only when the claim is made, so a later change does not reach it.
+        // The web SDK takes the prize only when the claim is made, so a later change does not reach it.
         public void ClaimSetPublisherReward(long id, string json) { }
 
         public void ClaimSetSheetText(long id, string json) => EncoreUnity_ClaimSetSheetText((int)id, json);

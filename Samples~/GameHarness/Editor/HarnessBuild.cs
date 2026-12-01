@@ -19,7 +19,7 @@ namespace EncoreKit.GameHarness.Editor
         {
             PrepareScene();
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, BundleId);
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
             PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)35;
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
@@ -31,7 +31,7 @@ namespace EncoreKit.GameHarness.Editor
         {
             PrepareScene();
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, BundleId);
-            PlayerSettings.iOS.targetOSVersionString = "15.0";
+            PlayerSettings.iOS.targetOSVersionString = "14.0";
             // ENCORE_IOS_DEVICE=1 builds for a real device; sign the exported Xcode project with your team.
             var device = Environment.GetEnvironmentVariable("ENCORE_IOS_DEVICE") == "1";
             PlayerSettings.iOS.sdkVersion = device ? iOSSdkVersion.DeviceSDK : iOSSdkVersion.SimulatorSDK;

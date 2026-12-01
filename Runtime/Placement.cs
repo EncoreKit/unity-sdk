@@ -66,7 +66,7 @@ namespace EncoreKit
             return this;
         }
 
-        // Identified users only. On WebGL the web SDK 2.5.0 takes it but does not draw or grant it yet.
+        // Identified users only. On WebGL the web SDK takes it but does not draw or grant it yet.
         public Placement PublisherReward(PublisherReward reward)
         {
             _publisherReward = reward;
